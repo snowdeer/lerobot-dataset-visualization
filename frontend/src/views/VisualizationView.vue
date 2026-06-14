@@ -13,7 +13,7 @@
         :base-url="BASE_URL"
         :current-time="currentTime"
         :playing="playing"
-        @timeupdate="onTimeUpdate"
+        :video-start-sec="videoStartSec"
         @ended="onEnded"
       />
 
@@ -74,6 +74,7 @@ const sensorData = ref<SensorData | null>(null)
 const currentTime = ref(0)
 const playing = ref(false)
 const videoGrid = ref<InstanceType<typeof VideoGrid> | null>(null)
+const videoStartSec = ref(0)
 
 async function loadData() {
   loading.value = true
@@ -83,6 +84,7 @@ async function loadData() {
 
     const data = await api.getSensorData(datasetName.value, episodeIndex.value)
     sensorData.value = data
+    videoStartSec.value = data.video_start_sec ?? 0
     currentTime.value = data.timestamps[0] ?? 0
     store.sensorData = data
   } catch (e: unknown) {
@@ -92,10 +94,7 @@ async function loadData() {
   }
 }
 
-function onTimeUpdate(t: number) {
-  currentTime.value = t
-  store.currentTime = t
-}
+let _playInterval: ReturnType<typeof setInterval> | null = null
 
 function onEnded() {
   playing.value = false
@@ -103,40 +102,61 @@ function onEnded() {
 }
 
 function play() {
+  if (_playInterval) clearInterval(_playInterval)
   playing.value = true
   store.isPlaying = true
-  videoGrid.value?.play()
-  if (!cameraKeys.value.length) {
-    // 비디오 없는 경우: 내부 타이머로 currentTime 진행
-    const fps = sensorData.value?.fps ?? 30
-    const maxTime = sensorData.value?.timestamps.at(-1) ?? 0
-    const interval = setInterval(() => {
-      if (!playing.value) { clearInterval(interval); return }
+
+  const fps = sensorData.value?.fps ?? 30
+  const maxTime = sensorData.value?.timestamps[sensorData.value.timestamps.length - 1] ?? 0
+
+  if (cameraKeys.value.length) {
+    // 재생 시작 전 올바른 위치로 seek (playing=true가 되기 전에)
+    videoGrid.value?.seek(videoStartSec.value + currentTime.value)
+
+    // 비디오의 실제 currentTime을 읽어 차트 동기화 (반복 seek 없음 → 부드러운 재생)
+    _playInterval = setInterval(() => {
+      if (!playing.value) { clearInterval(_playInterval!); _playInterval = null; return }
+      const vidTime = videoGrid.value?.primaryCurrentTime()
+      if (vidTime !== undefined) {
+        const episodeTime = Math.max(0, vidTime - videoStartSec.value)
+        currentTime.value = Math.min(episodeTime, maxTime)
+        store.currentTime = currentTime.value
+        if (currentTime.value >= maxTime) stop()
+      }
+    }, 1000 / fps)
+    videoGrid.value?.play()
+  } else {
+    // 비디오 없을 때: 타이머로 currentTime 구동
+    _playInterval = setInterval(() => {
+      if (!playing.value) { clearInterval(_playInterval!); _playInterval = null; return }
       currentTime.value = Math.min(currentTime.value + 1 / fps, maxTime)
       store.currentTime = currentTime.value
-      if (currentTime.value >= maxTime) { stop(); clearInterval(interval) }
+      if (currentTime.value >= maxTime) stop()
     }, 1000 / fps)
   }
 }
 
 function pause() {
+  if (_playInterval) { clearInterval(_playInterval); _playInterval = null }
   playing.value = false
   store.isPlaying = false
   videoGrid.value?.pause()
 }
 
 function stop() {
+  if (_playInterval) { clearInterval(_playInterval); _playInterval = null }
   playing.value = false
   store.isPlaying = false
   currentTime.value = sensorData.value?.timestamps[0] ?? 0
   store.currentTime = currentTime.value
-  videoGrid.value?.stop()
+  // currentTime 변경 → VideoGrid watch(currentTime) → videoStartSec+0으로 자동 seek
+  videoGrid.value?.pause()
 }
 
 function seekTo(t: number) {
   currentTime.value = t
   store.currentTime = t
-  videoGrid.value?.seek(t)
+  // VideoGrid watch(currentTime)이 videoStartSec+t로 자동 seek 처리
 }
 
 onMounted(loadData)

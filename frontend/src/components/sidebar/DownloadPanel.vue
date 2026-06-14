@@ -30,28 +30,6 @@
     </ul>
     <div v-else-if="!searching && searchQuery" class="placeholder">검색 결과 없음</div>
 
-    <!-- 진행 중인 다운로드 목록 -->
-    <div v-if="Object.keys(activeJobs).length" class="jobs-section">
-      <div class="section-label">다운로드 현황</div>
-      <div
-        v-for="job in activeJobs"
-        :key="job.job_id"
-        class="job-item"
-      >
-        <div class="job-repo">{{ job.repo_id }}</div>
-        <div :class="['job-status', job.status]">
-          <template v-if="job.status === 'downloading'">
-            <div class="progress-bar-outer">
-              <div class="progress-bar-inner" :style="{ width: job.progress * 100 + '%' }" />
-            </div>
-            <span>{{ (job.progress * 100).toFixed(0) }}%</span>
-          </template>
-          <template v-else-if="job.status === 'complete'">✓ 완료</template>
-          <template v-else-if="job.status === 'error'">✗ {{ job.error }}</template>
-          <template v-else>대기 중...</template>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -68,7 +46,6 @@ const searchQuery = ref('')
 const datasets = ref<HubDataset[]>([])
 const searching = ref(false)
 const searchError = ref('')
-const activeJobs = ref<Record<string, DownloadJob>>({})
 
 const pollIntervals = new Map<string, ReturnType<typeof setInterval>>()
 
@@ -89,7 +66,6 @@ async function selectForDownload(repoId: string) {
   try {
     const { job_id } = await api.startDownload(repoId)
     const job: DownloadJob = { job_id, repo_id: repoId, status: 'pending', progress: 0, error: null }
-    activeJobs.value[job_id] = job
     store.downloadJobs[job_id] = job
     pollJob(job_id)
   } catch (e: unknown) {
@@ -101,7 +77,6 @@ function pollJob(jobId: string) {
   const interval = setInterval(async () => {
     try {
       const status = await api.getDownloadStatus(jobId)
-      activeJobs.value[jobId] = status
       store.downloadJobs[jobId] = status
       if (status.status === 'complete') {
         clearInterval(interval)
@@ -204,54 +179,4 @@ onUnmounted(() => {
   color: #f87171;
 }
 
-.jobs-section {
-  border-top: 1px solid #1e293b;
-  padding-bottom: 8px;
-}
-
-.section-label {
-  padding: 8px 16px 4px;
-  font-size: 11px;
-  color: #64748b;
-  text-transform: uppercase;
-}
-
-.job-item {
-  padding: 6px 16px;
-}
-
-.job-repo {
-  font-size: 12px;
-  color: #93c5fd;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.job-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  margin-top: 2px;
-}
-
-.job-status.complete { color: #4ade80; }
-.job-status.error { color: #f87171; }
-.job-status.pending { color: #64748b; }
-
-.progress-bar-outer {
-  flex: 1;
-  height: 4px;
-  background: #1e293b;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.progress-bar-inner {
-  height: 100%;
-  background: #60a5fa;
-  border-radius: 2px;
-  transition: width 0.3s;
-}
 </style>

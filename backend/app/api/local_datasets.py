@@ -42,11 +42,21 @@ def get_sensor_data(name: str, episode_index: int):
     if not info:
         raise HTTPException(status_code=404, detail=f"Dataset not found: {name}")
 
-    parquet_path = dataset_service.resolve_parquet_path(name, episode_index, info.chunks_size)
+    parquet_path = dataset_service.resolve_parquet_path(name, episode_index, info)
     if not parquet_path.exists():
         raise HTTPException(status_code=404, detail=f"Episode {episode_index} not found")
 
-    data = parquet_service.read_sensor_data(parquet_path, info)
+    chunked = dataset_service.is_chunked(info.data_path)
+    data = parquet_service.read_sensor_data(
+        parquet_path, info, episode_index=episode_index if chunked else None
+    )
     if data is None:
         raise HTTPException(status_code=500, detail="Failed to read sensor data")
+
+    # 청크 비디오인 경우 해당 에피소드의 비디오 내 시작 시각 계산
+    if chunked and info.camera_keys:
+        data.video_start_sec = episode_service.get_video_start_sec(
+            name, episode_index, info.camera_keys[0], info
+        )
+
     return data

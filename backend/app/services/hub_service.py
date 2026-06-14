@@ -15,8 +15,11 @@ def search_lerobot_datasets(search: str = "", limit: int = 50) -> tuple[list[Hub
     if _cache and (now - _cache_time) < _CACHE_TTL and not search:
         return _cache[:limit], True
 
+    # filter="lerobot" 태그 필터는 search와 AND 조건이 돼서 정확한 ID 검색 시 0건이 됨.
+    # search가 없으면 "lerobot"을 기본 검색어로 사용.
+    query = search if search else "lerobot"
     try:
-        raw = list(hf_list_datasets(filter="lerobot", search=search or None, limit=limit))
+        raw = list(hf_list_datasets(search=query, limit=limit))
         results = [
             HubDataset(
                 id=d.id,

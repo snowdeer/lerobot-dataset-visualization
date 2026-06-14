@@ -7,6 +7,7 @@ class LocalDatasetSummary(BaseModel):
     fps: float
     robot_type: str
     camera_keys: list[str]
+    is_valid: bool = True
 
 
 class LocalDatasetInfo(LocalDatasetSummary):
@@ -15,6 +16,8 @@ class LocalDatasetInfo(LocalDatasetSummary):
     state_dim: int
     state_names: list[str] | None
     chunks_size: int
+    data_path: str = ""
+    video_path: str = ""
 
 
 class LocalDatasetListResponse(BaseModel):
@@ -46,6 +49,7 @@ class SensorData(BaseModel):
     timestamps: list[float]
     action: SeriesBatch
     observation_state: SeriesBatch
+    video_start_sec: float = 0.0
 
 
 class HubDataset(BaseModel):

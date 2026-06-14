@@ -2,6 +2,7 @@
   <div class="chart-container">
     <div class="chart-title">{{ title }}</div>
     <v-chart
+      ref="chartRef"
       class="chart"
       :option="chartOption"
       autoresize
@@ -11,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import VChart from 'vue-echarts'
 import { use } from 'echarts/core'
 import { LineChart } from 'echarts/charts'
@@ -49,6 +50,9 @@ const COLORS = [
   '#a78bfa', '#f472b6', '#38bdf8', '#4ade80',
 ]
 
+const chartRef = ref<InstanceType<typeof VChart>>()
+
+// 데이터가 바뀔 때만 전체 옵션 재계산 (currentTime 제외)
 const chartOption = computed(() => {
   const series = props.seriesBatch.names.map((name, i) => ({
     name,
@@ -62,6 +66,7 @@ const chartOption = computed(() => {
       lineStyle: { color: '#ff4444', width: 2, type: 'solid' },
       data: [{ xAxis: props.currentTime }],
       label: { show: false },
+      animation: false,
     } : undefined,
   }))
 
@@ -95,11 +100,16 @@ const chartOption = computed(() => {
       textStyle: { color: '#94a3b8', fontSize: 11 },
       top: 2,
     },
-    dataZoom: [
-      { type: 'inside', xAxisIndex: 0 },
-    ],
+    dataZoom: [{ type: 'inside', xAxisIndex: 0 }],
     series,
   }
+})
+
+// currentTime 변경 시 markLine만 부분 업데이트 (전체 재계산 방지)
+watch(() => props.currentTime, (t) => {
+  chartRef.value?.setOption({
+    series: [{ markLine: { data: [{ xAxis: t }] } }],
+  })
 })
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

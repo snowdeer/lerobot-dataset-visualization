@@ -1,13 +1,14 @@
 import threading
 from uuid import uuid4
 
-from huggingface_hub import snapshot_download
+from huggingface_hub import HfApi, hf_hub_download
 
 from app.config import DATASETS_DIR
 from app.schemas.models import DownloadStatusResponse
 
 _jobs: dict[str, DownloadStatusResponse] = {}
 _active_repos: set[str] = set()
+_api = HfApi()
 
 
 def get_job(job_id: str) -> DownloadStatusResponse | None:
@@ -41,11 +42,24 @@ def _run_download(job_id: str, repo_id: str) -> None:
     try:
         local_name = repo_id.replace("/", "__")
         local_dir = DATASETS_DIR / local_name
-        snapshot_download(
-            repo_id=repo_id,
-            repo_type="dataset",
-            local_dir=str(local_dir),
-        )
+
+        # 파일 목록을 먼저 조회해서 총 파일 수 파악
+        files = list(_api.list_repo_files(repo_id=repo_id, repo_type="dataset"))
+        total = len(files)
+        if total == 0:
+            job.status = "complete"
+            job.progress = 1.0
+            return
+
+        for i, filename in enumerate(files):
+            hf_hub_download(
+                repo_id=repo_id,
+                repo_type="dataset",
+                filename=filename,
+                local_dir=str(local_dir),
+            )
+            job.progress = (i + 1) / total
+
         job.status = "complete"
         job.progress = 1.0
     except Exception as e:

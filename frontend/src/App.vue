@@ -7,11 +7,13 @@
       <RouterView />
     </main>
   </div>
+  <DownloadModal />
 </template>
 
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import DatasetSidebar from '@/components/sidebar/DatasetSidebar.vue'
+import DownloadModal from '@/components/DownloadModal.vue'
 </script>
 
 <style scoped>

@@ -4,6 +4,7 @@ export interface LocalDatasetSummary {
   fps: number
   robot_type: string
   camera_keys: string[]
+  is_valid: boolean
 }
 
 export interface LocalDatasetInfo extends LocalDatasetSummary {
@@ -39,6 +40,7 @@ export interface SensorData {
   timestamps: number[]
   action: SeriesBatch
   observation_state: SeriesBatch
+  video_start_sec: number
 }
 
 export interface HubDataset {
