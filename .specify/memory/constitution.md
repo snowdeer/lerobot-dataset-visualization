@@ -1,50 +1,113 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report
+  ==================
+  Version: (unversioned) → 1.0.0
+  Bump type: MAJOR — initial ratification; all principles newly defined.
+
+  Principles Added:
+  - I. Library-First
+  - II. Simplicity
+  - III. No Authentication
+  - IV. Full-Width Responsive Design
+  - V. Backend + Frontend Architecture
+
+  Sections Added:
+  - Tech Stack Requirements
+  - Development Workflow
+  - Governance
+
+  Templates Reviewed:
+  - .specify/templates/plan-template.md ✅ — Constitution Check section is generic; no changes needed.
+  - .specify/templates/spec-template.md ✅ — No auth requirements to add; example placeholders unaffected.
+  - .specify/templates/tasks-template.md ✅ — Auth example is sample-only text marked for removal; no changes needed.
+  - .specify/templates/commands/ ⚠ pending — Directory not found; skipped.
+
+  Deferred TODOs: None — all placeholders resolved.
+-->
+
+# snowdeer-lerobot-visualization Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Library-First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Verified libraries — especially Huggingface's official `lerobot` package — MUST be used in preference
+to custom implementations. Re-implementing functionality already provided by `lerobot` or other
+established packages is prohibited unless a documented limitation makes it unavoidable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Reduces maintenance burden, leverages battle-tested robotics tooling, and keeps the
+codebase thin and auditable.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Simplicity
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+The UI MUST remain simple and intuitive. Unnecessary visual or interaction complexity is prohibited.
+Any feature that adds overhead without clear user value MUST be rejected.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: This is a PoC; clarity over feature richness ensures fast iteration and unambiguous
+demonstrations.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. No Authentication
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The service MUST NOT require login or authentication of any kind. All functionality MUST be
+accessible without user accounts, sessions, or tokens.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: PoC scope — removing auth eliminates an entire implementation category and keeps the
+demo immediately accessible.
+
+### IV. Full-Width Responsive Design
+
+The frontend MUST occupy 100% of the browser viewport width. Layouts MUST be responsive and adapt
+to different screen sizes without causing horizontal scrolling.
+
+**Rationale**: Robotics data visualization benefits from maximum horizontal real estate; responsive
+design avoids the need for a separate mobile implementation.
+
+### V. Backend + Frontend Architecture
+
+The project MUST be structured as two separate layers:
+
+- **Backend**: Python service managed with `uv`, built on FastAPI, using the official LeRobot
+  library for dataset loading and manipulation.
+- **Frontend**: Vue 3 application written in TypeScript.
+
+Cross-layer API contracts (endpoints, request/response schemas) MUST be explicitly defined and agreed
+upon before implementation of either layer begins.
+
+**Rationale**: Separation of concerns enables independent iteration on UI and data logic; the stack
+aligns with the LeRobot ecosystem and team expertise.
+
+## Tech Stack Requirements
+
+| Layer    | Technology                           | Notes                                   |
+|----------|--------------------------------------|-----------------------------------------|
+| Backend  | Python (managed via `uv`)            | `pyproject.toml` + `uv` lockfile        |
+| Backend  | FastAPI                              | REST API framework                      |
+| Backend  | LeRobot (official Huggingface lib)   | Dataset loading and manipulation        |
+| Frontend | Vue 3                                | Composition API preferred               |
+| Frontend | TypeScript                           | Strict mode SHOULD be enabled           |
+
+Deviations from this stack MUST be justified and recorded in the relevant `plan.md` Complexity
+Tracking table before implementation begins.
+
+## Development Workflow
+
+- Every feature MUST start with a `spec.md` and `plan.md` before any code is written.
+- Backend–frontend API contracts MUST be agreed upon before either layer is implemented.
+- The backend and frontend MAY be developed in parallel once contracts are established.
+- No feature branch merges to `main` without a passing local smoke test of the core PoC flow.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other per-feature guidelines. Amendments require:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. A clear statement of the principle being changed and the reason.
+2. A version increment following these rules:
+   - **MAJOR**: Removal or fundamental redefinition of an existing principle.
+   - **MINOR**: Addition of a new principle or material expansion of guidance.
+   - **PATCH**: Clarifications, wording improvements, typo fixes.
+3. `Last Amended` date updated to the ISO date of the change.
+
+All implementation plans (`plan.md`) MUST include a Constitution Check section verifying compliance
+with Principles I–V before Phase 0 research begins.
+
+**Version**: 1.0.0 | **Ratified**: 2026-06-14 | **Last Amended**: 2026-06-14
