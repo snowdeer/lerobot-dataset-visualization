@@ -1,0 +1,27 @@
+{
+  "name": "lerobot-visualization-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.34",
+    "vue-router": "^4.5.1",
+    "pinia": "^3.0.3",
+    "echarts": "^5.6.0",
+    "vue-echarts": "^7.0.3",
+    "axios": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.3",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/tsconfig": "^0.7.0",
+    "typescript": "~5.6.2",
+    "vite": "^5.4.0",
+    "vue-tsc": "^2.1.6"
+  }
+}

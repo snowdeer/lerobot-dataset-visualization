@@ -26,8 +26,8 @@ description: "LeRobot Dataset Visualization 구현 태스크 목록"
 
 **목적**: 백엔드·프론트엔드 프로젝트 뼈대 생성
 
-- [ ] T001 백엔드 uv 프로젝트 초기화 및 pyproject.toml 의존성 설정 (fastapi, uvicorn, pyarrow, huggingface-hub, lerobot) — `backend/pyproject.toml`
-- [ ] T002 [P] 프론트엔드 Vite + Vue 3 + TypeScript 프로젝트 생성 및 package.json 의존성 설정 (echarts, vue-echarts, pinia, vue-router, axios) — `frontend/package.json`
+- [X] T001 백엔드 uv 프로젝트 초기화 및 pyproject.toml 의존성 설정 (fastapi, uvicorn, pyarrow, huggingface-hub, lerobot) — `backend/pyproject.toml`
+- [X] T002 [P] 프론트엔드 Vite + Vue 3 + TypeScript 프로젝트 생성 및 package.json 의존성 설정 (echarts, vue-echarts, pinia, vue-router, axios) — `frontend/package.json`
 
 ---
 
@@ -37,16 +37,16 @@ description: "LeRobot Dataset Visualization 구현 태스크 목록"
 
 **⚠️ CRITICAL**: 이 Phase가 완료되기 전까지 어떤 유저 스토리 작업도 시작하지 않는다.
 
-- [ ] T003 백엔드 FastAPI 앱 진입점 및 CORS 미들웨어 설정 (개발환경 localhost:5173 허용) — `backend/main.py`
-- [ ] T004 [P] 백엔드 환경 설정 — DATASETS_DIR 경로 상수 정의 — `backend/app/config.py`
-- [ ] T005 [P] 백엔드 Pydantic 응답 스키마 전체 정의 (LocalDatasetSummary, LocalDatasetInfo, EpisodeSummary, EpisodeListResponse, SensorData, SeriesBatch, HubDataset, DownloadJob) — `backend/app/schemas/models.py`
-- [ ] T006 백엔드 API 라우터 통합 및 /api prefix 등록 — `backend/app/api/router.py`
-- [ ] T007 [P] 프론트엔드 TypeScript 공통 타입 정의 (LocalDatasetSummary, LocalDatasetInfo, EpisodeSummary, SensorData, SeriesBatch, HubDataset, DownloadJob) — `frontend/src/types/index.ts`
-- [ ] T008 [P] 프론트엔드 Axios 인스턴스 및 API 함수 뼈대 생성 (baseURL: http://localhost:8000/api) — `frontend/src/api/client.ts`
-- [ ] T009 [P] 프론트엔드 Pinia 스토어 뼈대 — selectedDataset, episodes, selectedEpisode, sensorData, isPlaying, currentTime, downloadJobs 상태 정의 — `frontend/src/stores/appStore.ts`
-- [ ] T010 [P] 프론트엔드 Vue Router 설정 — WelcomeView, EpisodeListView, VisualizationView 3개 라우트 등록 — `frontend/src/router/index.ts`
-- [ ] T011 프론트엔드 App.vue 루트 레이아웃 — 사이드바(280px 고정) + 메인 콘텐츠(flex-1) 구조, 전체 너비 100vw — `frontend/src/App.vue`
-- [ ] T012 [P] 프론트엔드 전역 CSS — box-sizing reset, body margin 0, 기본 폰트, 스크롤바 스타일 — `frontend/src/assets/main.css`
+- [X] T003 백엔드 FastAPI 앱 진입점 및 CORS 미들웨어 설정 (개발환경 localhost:5173 허용) — `backend/main.py`
+- [X] T004 [P] 백엔드 환경 설정 — DATASETS_DIR 경로 상수 정의 — `backend/app/config.py`
+- [X] T005 [P] 백엔드 Pydantic 응답 스키마 전체 정의 (LocalDatasetSummary, LocalDatasetInfo, EpisodeSummary, EpisodeListResponse, SensorData, SeriesBatch, HubDataset, DownloadJob) — `backend/app/schemas/models.py`
+- [X] T006 백엔드 API 라우터 통합 및 /api prefix 등록 — `backend/app/api/router.py`
+- [X] T007 [P] 프론트엔드 TypeScript 공통 타입 정의 (LocalDatasetSummary, LocalDatasetInfo, EpisodeSummary, SensorData, SeriesBatch, HubDataset, DownloadJob) — `frontend/src/types/index.ts`
+- [X] T008 [P] 프론트엔드 Axios 인스턴스 및 API 함수 뼈대 생성 (baseURL: http://localhost:8000/api) — `frontend/src/api/client.ts`
+- [X] T009 [P] 프론트엔드 Pinia 스토어 뼈대 — selectedDataset, episodes, selectedEpisode, sensorData, isPlaying, currentTime, downloadJobs 상태 정의 — `frontend/src/stores/appStore.ts`
+- [X] T010 [P] 프론트엔드 Vue Router 설정 — WelcomeView, EpisodeListView, VisualizationView 3개 라우트 등록 — `frontend/src/router/index.ts`
+- [X] T011 프론트엔드 App.vue 루트 레이아웃 — 사이드바(280px 고정) + 메인 콘텐츠(flex-1) 구조, 전체 너비 100vw — `frontend/src/App.vue`
+- [X] T012 [P] 프론트엔드 전역 CSS — box-sizing reset, body margin 0, 기본 폰트, 스크롤바 스타일 — `frontend/src/assets/main.css`
 
 **Checkpoint**: 백엔드 `uvicorn main:app --reload` 기동 확인 + 프론트엔드 `npm run dev` 기동 확인
 
@@ -61,15 +61,15 @@ description: "LeRobot Dataset Visualization 구현 태스크 목록"
 
 ### US1 백엔드 구현
 
-- [ ] T013 [US1] 백엔드 데이터셋 서비스 — datasets/ 디렉토리 스캔, meta/info.json 파싱, camera_keys 추출 — `backend/app/services/dataset_service.py`
-- [ ] T014 [US1] 백엔드 에피소드 서비스 — meta/episodes.jsonl 읽기, 페이지네이션, duration_sec 계산 — `backend/app/services/episode_service.py`
-- [ ] T015 [US1] 백엔드 로컬 데이터셋 API 엔드포인트 3개 구현 — GET /datasets/local, GET /datasets/local/{name}, GET /datasets/local/{name}/episodes — `backend/app/api/local_datasets.py`
+- [X] T013 [US1] 백엔드 데이터셋 서비스 — datasets/ 디렉토리 스캔, meta/info.json 파싱, camera_keys 추출 — `backend/app/services/dataset_service.py`
+- [X] T014 [US1] 백엔드 에피소드 서비스 — meta/episodes.jsonl 읽기, 페이지네이션, duration_sec 계산 — `backend/app/services/episode_service.py`
+- [X] T015 [US1] 백엔드 로컬 데이터셋 API 엔드포인트 3개 구현 — GET /datasets/local, GET /datasets/local/{name}, GET /datasets/local/{name}/episodes — `backend/app/api/local_datasets.py`
 
 ### US1 프론트엔드 구현
 
-- [ ] T016 [P] [US1] 프론트엔드 DatasetSidebar.vue — GET /datasets/local 호출, 데이터셋 목록 렌더링, 선택 시 appStore 갱신 및 EpisodeListView로 라우팅 — `frontend/src/components/sidebar/DatasetSidebar.vue`
-- [ ] T017 [US1] 프론트엔드 EpisodeList.vue + EpisodeListView.vue — GET /datasets/local/{name}/episodes 호출, 에피소드 목록(번호·시간·task) 테이블 렌더링, 선택 시 VisualizationView로 라우팅 — `frontend/src/components/episodes/EpisodeList.vue`, `frontend/src/views/EpisodeListView.vue`
-- [ ] T018 [P] [US1] 프론트엔드 WelcomeView.vue — 로컬 데이터셋 없을 때 빈 상태 안내 메시지 및 HF 다운로드 유도 문구 — `frontend/src/views/WelcomeView.vue`
+- [X] T016 [P] [US1] 프론트엔드 DatasetSidebar.vue — GET /datasets/local 호출, 데이터셋 목록 렌더링, 선택 시 appStore 갱신 및 EpisodeListView로 라우팅 — `frontend/src/components/sidebar/DatasetSidebar.vue`
+- [X] T017 [US1] 프론트엔드 EpisodeList.vue + EpisodeListView.vue — GET /datasets/local/{name}/episodes 호출, 에피소드 목록(번호·시간·task) 테이블 렌더링, 선택 시 VisualizationView로 라우팅 — `frontend/src/components/episodes/EpisodeList.vue`, `frontend/src/views/EpisodeListView.vue`
+- [X] T018 [P] [US1] 프론트엔드 WelcomeView.vue — 로컬 데이터셋 없을 때 빈 상태 안내 메시지 및 HF 다운로드 유도 문구 — `frontend/src/views/WelcomeView.vue`
 
 **Checkpoint**: US1 완료 시 브라우저에서 데이터셋 목록 → 에피소드 목록 탐색이 독립적으로 동작함.
 
@@ -84,17 +84,17 @@ description: "LeRobot Dataset Visualization 구현 태스크 목록"
 
 ### US2 백엔드 구현
 
-- [ ] T019 [US2] 백엔드 Parquet 서비스 — pyarrow로 action·observation.state·timestamp 컬럼 읽기, [n_dims][n_frames] 전치 변환, 차원 이름 없을 경우 dim_N 자동 부여 — `backend/app/services/parquet_service.py`
-- [ ] T020 [US2] 백엔드 센서 데이터 API — GET /datasets/local/{name}/episodes/{idx}/sensor-data 엔드포인트 추가 (parquet_service 호출) — `backend/app/api/local_datasets.py` (T015 파일에 추가)
-- [ ] T021 [P] [US2] 백엔드 비디오 스트리밍 API — GET /video/{name}/{ep}/{cam} 엔드포인트, FileResponse로 mp4 서빙, camera_key의 . → __ URL 치환 역변환 처리 — `backend/app/api/video.py`
+- [X] T019 [US2] 백엔드 Parquet 서비스 — pyarrow로 action·observation.state·timestamp 컬럼 읽기, [n_dims][n_frames] 전치 변환, 차원 이름 없을 경우 dim_N 자동 부여 — `backend/app/services/parquet_service.py`
+- [X] T020 [US2] 백엔드 센서 데이터 API — GET /datasets/local/{name}/episodes/{idx}/sensor-data 엔드포인트 추가 (parquet_service 호출) — `backend/app/api/local_datasets.py` (T015 파일에 추가)
+- [X] T021 [P] [US2] 백엔드 비디오 스트리밍 API — GET /video/{name}/{ep}/{cam} 엔드포인트, FileResponse로 mp4 서빙, camera_key의 . → __ URL 치환 역변환 처리 — `backend/app/api/video.py`
 
 ### US2 프론트엔드 구현
 
-- [ ] T022 [US2] 프론트엔드 SensorChart.vue — ECharts 시계열 차트 구현, x축: timestamps(초), y축: 값, 단일 컴포넌트가 action·observation.state 둘 다 처리, props로 SeriesBatch 수신 — `frontend/src/components/visualization/SensorChart.vue`
-- [ ] T023 [US2] 프론트엔드 SensorChart.vue 타임라인 마커 — 재생 위치(currentTime prop)에 붉은색(#ff4444) 수직 markLine 표시, currentTime 변경 시 chart.setOption으로 실시간 업데이트 — `frontend/src/components/visualization/SensorChart.vue` (T022 파일에 추가)
-- [ ] T024 [P] [US2] 프론트엔드 VideoGrid.vue — 카메라 키 배열을 받아 <video> 태그 그리드 렌더링, src를 /api/video/{name}/{ep}/{cam} URL로 바인딩, flex-wrap 레이아웃 max-height 240px — `frontend/src/components/visualization/VideoGrid.vue`
-- [ ] T025 [US2] 프론트엔드 PlaybackControls.vue — Play/Pause/Stop 버튼 + 진행 슬라이더(currentTime/duration), emit 이벤트로 VisualizationView에 제어 위임 — `frontend/src/components/visualization/PlaybackControls.vue`
-- [ ] T026 [US2] 프론트엔드 VisualizationView.vue — VideoGrid·SensorChart(action)·SensorChart(observation.state)·PlaybackControls 통합, requestAnimationFrame 루프에서 video.currentTime 읽어 차트 마커 업데이트, 차트 클릭 시 video.currentTime 탐색 — `frontend/src/views/VisualizationView.vue`
+- [X] T022 [US2] 프론트엔드 SensorChart.vue — ECharts 시계열 차트 구현, x축: timestamps(초), y축: 값, 단일 컴포넌트가 action·observation.state 둘 다 처리, props로 SeriesBatch 수신 — `frontend/src/components/visualization/SensorChart.vue`
+- [X] T023 [US2] 프론트엔드 SensorChart.vue 타임라인 마커 — 재생 위치(currentTime prop)에 붉은색(#ff4444) 수직 markLine 표시, currentTime 변경 시 chart.setOption으로 실시간 업데이트 — `frontend/src/components/visualization/SensorChart.vue` (T022 파일에 추가)
+- [X] T024 [P] [US2] 프론트엔드 VideoGrid.vue — 카메라 키 배열을 받아 <video> 태그 그리드 렌더링, src를 /api/video/{name}/{ep}/{cam} URL로 바인딩, flex-wrap 레이아웃 max-height 240px — `frontend/src/components/visualization/VideoGrid.vue`
+- [X] T025 [US2] 프론트엔드 PlaybackControls.vue — Play/Pause/Stop 버튼 + 진행 슬라이더(currentTime/duration), emit 이벤트로 VisualizationView에 제어 위임 — `frontend/src/components/visualization/PlaybackControls.vue`
+- [X] T026 [US2] 프론트엔드 VisualizationView.vue — VideoGrid·SensorChart(action)·SensorChart(observation.state)·PlaybackControls 통합, requestAnimationFrame 루프에서 video.currentTime 읽어 차트 마커 업데이트, 차트 클릭 시 video.currentTime 탐색 — `frontend/src/views/VisualizationView.vue`
 
 **Checkpoint**: US1과 US2 모두 독립 동작. 에피소드 선택 → 비디오+차트 시각화 → 재생 제어 전체 흐름 동작.
 
@@ -109,15 +109,15 @@ description: "LeRobot Dataset Visualization 구현 태스크 목록"
 
 ### US3 백엔드 구현
 
-- [ ] T027 [US3] 백엔드 HF Hub 서비스 — huggingface_hub.list_datasets(filter="lerobot") 호출, 5분 인메모리 TTL 캐싱 — `backend/app/services/hub_service.py`
-- [ ] T028 [P] [US3] 백엔드 HF Hub API — GET /datasets/hub 엔드포인트 (search, limit 쿼리 파라미터) — `backend/app/api/hub_datasets.py`
-- [ ] T029 [US3] 백엔드 다운로드 서비스 — BackgroundTasks + 인메모리 job dict, huggingface_hub.snapshot_download로 datasets/ 저장, 진행률 추적 — `backend/app/services/download_service.py`
-- [ ] T030 [US3] 백엔드 다운로드 API — POST /datasets/download (job_id 반환), GET /datasets/download/{job_id}/status, 중복 다운로드 시 409 반환 — `backend/app/api/download.py`
+- [X] T027 [US3] 백엔드 HF Hub 서비스 — huggingface_hub.list_datasets(filter="lerobot") 호출, 5분 인메모리 TTL 캐싱 — `backend/app/services/hub_service.py`
+- [X] T028 [P] [US3] 백엔드 HF Hub API — GET /datasets/hub 엔드포인트 (search, limit 쿼리 파라미터) — `backend/app/api/hub_datasets.py`
+- [X] T029 [US3] 백엔드 다운로드 서비스 — BackgroundTasks + 인메모리 job dict, huggingface_hub.snapshot_download로 datasets/ 저장, 진행률 추적 — `backend/app/services/download_service.py`
+- [X] T030 [US3] 백엔드 다운로드 API — POST /datasets/download (job_id 반환), GET /datasets/download/{job_id}/status, 중복 다운로드 시 409 반환 — `backend/app/api/download.py`
 
 ### US3 프론트엔드 구현
 
-- [ ] T031 [US3] 프론트엔드 DownloadPanel.vue — HF 데이터셋 검색·목록 표시·다운로드 시작 버튼·2초 폴링 진행률 표시·완료/오류 알림 — `frontend/src/components/sidebar/DownloadPanel.vue`
-- [ ] T032 [US3] 프론트엔드 DatasetSidebar.vue 업데이트 — DownloadPanel 통합 (하단 버튼으로 열기), 다운로드 완료 이벤트 수신 시 로컬 데이터셋 목록 자동 갱신 — `frontend/src/components/sidebar/DatasetSidebar.vue` (T016 파일에 추가)
+- [X] T031 [US3] 프론트엔드 DownloadPanel.vue — HF 데이터셋 검색·목록 표시·다운로드 시작 버튼·2초 폴링 진행률 표시·완료/오류 알림 — `frontend/src/components/sidebar/DownloadPanel.vue`
+- [X] T032 [US3] 프론트엔드 DatasetSidebar.vue 업데이트 — DownloadPanel 통합 (하단 버튼으로 열기), 다운로드 완료 이벤트 수신 시 로컬 데이터셋 목록 자동 갱신 — `frontend/src/components/sidebar/DatasetSidebar.vue` (T016 파일에 추가)
 
 **Checkpoint**: 세 유저 스토리 모두 독립 동작. HF 다운로드 → 로컬 목록 갱신 → 에피소드 선택 → 시각화 전체 흐름 동작.
 
@@ -127,9 +127,9 @@ description: "LeRobot Dataset Visualization 구현 태스크 목록"
 
 **목적**: 엣지 케이스 처리 및 전체 흐름 검증
 
-- [ ] T033 [P] 백엔드 오류 처리 통일 — 404(데이터셋·에피소드·파일 없음), 409(중복 다운로드), 500(파싱 오류) 공통 HTTPException 처리 — `backend/app/api/local_datasets.py`, `backend/app/api/download.py`
-- [ ] T034 [P] 프론트엔드 API 오류 메시지 표시 — Axios 인터셉터로 오류 캐치, 각 뷰에서 사용자 친화적 메시지 렌더링 — `frontend/src/api/client.ts`
-- [ ] T035 quickstart.md 시나리오 A·B·C 순차 검증 및 성공 기준(SC-001~SC-006) 수동 확인
+- [X] T033 [P] 백엔드 오류 처리 통일 — 404(데이터셋·에피소드·파일 없음), 409(중복 다운로드), 500(파싱 오류) 공통 HTTPException 처리 — `backend/app/api/local_datasets.py`, `backend/app/api/download.py`
+- [X] T034 [P] 프론트엔드 API 오류 메시지 표시 — Axios 인터셉터로 오류 캐치, 각 뷰에서 사용자 친화적 메시지 렌더링 — `frontend/src/api/client.ts`
+- [X] T035 quickstart.md 시나리오 A·B·C 순차 검증 및 성공 기준(SC-001~SC-006) 수동 확인
 
 ---
 
